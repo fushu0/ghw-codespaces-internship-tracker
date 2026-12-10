@@ -1,0 +1,24 @@
+{
+  "name": "GHW Internship Tracker",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-24-bookworm",
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": {
+      "label": "Internship Tracker",
+      "onAutoForward": "notify"
+    }
+  },
+  "containerEnv": {
+    "HOST": "0.0.0.0",
+    "PORT": "3000"
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": ["esbenp.prettier-vscode"],
+      "settings": {
+        "editor.tabSize": 2
+      }
+    }
+  },
+  "postCreateCommand": "npm test"
+}

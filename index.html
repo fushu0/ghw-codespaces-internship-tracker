@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fc">
+  <title>实习投递管理 · GHW Internship Tracker</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">✓</span> GHW Internship Tracker</div>
+      <span class="local-label"><span aria-hidden="true"></span> 本机保存</span>
+    </div>
+  </header>
+
+  <main class="shell main">
+    <header class="page-header">
+      <div>
+        <h1>实习投递管理</h1>
+        <p>集中查看岗位、投递进度和录用结果。</p>
+      </div>
+      <button class="primary" id="add" type="button"><span aria-hidden="true">＋</span> 新增投递</button>
+    </header>
+
+    <dl class="stats" aria-label="投递概览">
+      <div class="stat"><dt>全部记录</dt><dd id="stat-total">0</dd></div>
+      <div class="stat"><dt>投递进行中</dt><dd id="stat-active">0</dd></div>
+      <div class="stat"><dt>已获 Offer</dt><dd id="stat-offers">0</dd></div>
+    </dl>
+
+    <section class="panel" aria-labelledby="records-title">
+      <div class="panel-header"><h2 id="records-title">投递记录</h2><span id="record-count" aria-live="polite"></span></div>
+      <div class="filters">
+        <label class="search-field" for="search"><span class="sr-only">搜索公司或岗位</span><span class="search-icon" aria-hidden="true"></span><input id="search" type="search" placeholder="搜索公司或岗位"></label>
+        <label class="filter-field" for="status-filter"><span class="sr-only">按状态筛选</span><select id="status-filter"><option value="">全部状态</option></select></label>
+      </div>
+      <p class="storage-error" id="storage-error" role="alert" hidden></p>
+      <div class="table-heading" aria-hidden="true"><span>公司 / 岗位</span><span>投递日期</span><span>状态</span><span>操作</span></div>
+      <ul class="records" id="records" aria-label="投递记录列表"></ul>
+      <div class="empty" id="empty"><strong id="empty-heading">还没有投递记录</strong><p id="empty-copy">新增一条投递，开始记录你的实习申请。</p></div>
+    </section>
+    <p id="notice" class="notice" role="status" hidden></p>
+  </main>
+
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="application-form">
+      <h2 id="editor-title">新增投递</h2>
+      <p id="form-error" class="form-error" role="alert" hidden></p>
+      <label>公司名称<input name="company" maxlength="80" required autocomplete="organization" autofocus></label>
+      <label>岗位名称<input name="role" maxlength="100" required autocomplete="organization-title"></label>
+      <div class="form-grid">
+        <label>投递日期<input name="date" type="date" required></label>
+        <label>当前状态<select name="status" required></select></label>
+      </div>
+      <div class="dialog-actions"><button id="cancel-edit" class="secondary" type="button">取消</button><button type="submit" class="primary">保存记录</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="remove-dialog" aria-labelledby="remove-title">
+    <form method="dialog">
+      <h2 id="remove-title">删除这条投递？</h2>
+      <p id="remove-summary"></p>
+      <div class="dialog-actions"><button value="cancel" class="secondary" autofocus>取消</button><button value="delete" class="danger">删除记录</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
