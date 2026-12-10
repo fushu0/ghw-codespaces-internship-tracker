@@ -19,7 +19,7 @@ export function createTrackerServer() {
       return;
     }
 
-    const pathname = new URL(request.url, 'http://localhost').pathname;
+    const pathname = request.url.split('?', 1)[0];
     const file = files.get(pathname);
     if (!file) {
       response.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }).end('Not found');
