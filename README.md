@@ -15,7 +15,7 @@ npm start
 
 ## GitHub Codespaces
 
-1. 在仓库页面打开 **Code → Codespaces → Create codespace on main**。
+1. 在仓库页面切换到 `internship-tracker` 分支，然后选择 **Code → Codespaces → Create a codespace**，确认使用当前分支。
 2. 等待 `.devcontainer/devcontainer.json` 配置的 Node.js 24 环境就绪。首次创建会自动执行 `npm test`，同时安装 Prettier 扩展。
 3. 在 Codespaces 终端运行 `npm start`。
 4. 在 **Ports** 面板找到 **Internship Tracker (3000)**，选择 **Open in Browser**。预览端口可以保持私有。
