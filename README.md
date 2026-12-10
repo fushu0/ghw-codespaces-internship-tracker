@@ -18,3 +18,6 @@ Did you enjoy this practical style of learning? There's no better way to learn t
 
 Let's keep the momentum going! Head over to [GitHub Skills](https://skills.github.com) catalog to find another hands-on exercise. :rocket:
 
+## GHW Internship Tracker
+
+The internship tracker was built with HTML, CSS, JavaScript and LocalStorage and verified in a Node.js 24 GitHub Codespace with port 3000 forwarded privately. [Open the project source and run instructions](https://github.com/fushu0/ghw-codespaces-internship-tracker/tree/internship-tracker).
