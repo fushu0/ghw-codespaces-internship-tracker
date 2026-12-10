@@ -68,7 +68,7 @@ h2 { font-size: 20px; letter-spacing: -.02em; }
 .badge[data-status="offer"] { color: #0d6544; background: #e2f5e9; }
 .badge[data-status="rejected"] { color: #912942; background: #fbe8ee; }
 .row-actions { display: flex; gap: 5px; }
-.text-button { color: var(--accent-dark); background: transparent; border: 0; border-radius: 5px; padding: 6px; white-space: nowrap; }
+.text-button { min-height: 36px; color: var(--accent-dark); background: transparent; border: 0; border-radius: 5px; padding: 6px; white-space: nowrap; }
 .text-button:hover { background: #f1eeff; }
 .text-button.remove { color: #90233a; }
 .empty { text-align: center; padding: 68px 20px; }
